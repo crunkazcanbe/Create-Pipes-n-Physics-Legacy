@@ -1,0 +1,47 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '1.0.1'
+group = 'com.pride.pipesnphysics'
+archivesBaseName = 'Create_Pipes_n_Physics_Legacy'
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+}
+
+repositories {
+    maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" }
+    maven { url = "https://maven.minecraftforge.net/" }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+    // Create Legacy+ MCP-named classes (tools/make-dev-jar.sh), compile only
+    compileOnly files('libs/create-legacy-plus-dev.jar', 'libs/vsapi-stubs.jar')
+    compileOnly fg.deobf("maven.modrinth:melonlib:1.12.2-1.11.3")
+}
+
+processResources {
+    inputs.property 'version', project.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version
+    }
+    from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
+}
+
+jar {
+    from('LICENSE') { into 'META-INF' }
+    from('LICENSE.upstream') { into 'META-INF' }
+}
+jar.finalizedBy('reobfJar')

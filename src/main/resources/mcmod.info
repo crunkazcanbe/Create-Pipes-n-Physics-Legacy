@@ -1,0 +1,11 @@
+[{
+  "modid": "pipesnphysics",
+  "name": "Create: Pipes'n Physics Legacy",
+  "description": "Real fluid physics for Create Legacy+ pipes: fluid sits in the pipes, pressure from the head above, gravity flow, levels that equalise, siphons, pumps with a pump curve (and as turbines), throttled and one-way valves, viscosity and density. A 1.12.2 port of StaticFX's Create: Pipes'n Physics (MIT).",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "url": "https://github.com/StaticFX/create-pipes-n-physics",
+  "authorList": ["StaticFX (original)", "crunkazcanbe (1.12.2 port)"],
+  "credits": "Original mod by StaticFX (Devin Fritz), MIT. Create by simibubi (MIT, art from 6cd9c9be). Create Legacy by Siepert123 (MIT).",
+  "dependencies": ["create"]
+}]
